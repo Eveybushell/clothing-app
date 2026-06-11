@@ -11,7 +11,6 @@ export default function App() {
     setCurrentCustomer(null);
   };
 
-  // 2. Wrap your application components inside the provider
   return (
     <SafeAreaProvider>
       {!currentCustomer ? (

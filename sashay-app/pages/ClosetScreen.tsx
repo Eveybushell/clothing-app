@@ -13,7 +13,6 @@ export default function ClosetScreen({ customer, onLogout }: ClosetScreenProps) 
   const [outfits, setOutfits] = useState<Outfit[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
-  // 2. Call the hook to get the precise pixel depth of the notch/status bar
   const insets = useSafeAreaInsets();
 
   useEffect(() => {
@@ -67,12 +66,8 @@ export default function ClosetScreen({ customer, onLogout }: ClosetScreenProps) 
   }
 
   return (
-    // 3. Revert this outer wrapper to a standard View
     <View style={styles.container}>
       
-      {/* 4. Apply the top inset directly to the header's paddingTop.
-           We add 12px of extra padding so it doesn't flush right against the notch.
-      */}
       <View style={[
         styles.header, 
         { paddingTop: insets.top + 12 }
@@ -151,7 +146,6 @@ export default function ClosetScreen({ customer, onLogout }: ClosetScreenProps) 
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f9f9f9' },
-  // 5. Cleaned up fixed padding here since it's handled dynamically above
   header: { 
     flexDirection: 'row', 
     justifyContent: 'space-between', 
